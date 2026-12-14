@@ -2,6 +2,22 @@
 <html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // http 自動轉 https（免登入跳轉方案）：只在正式網域以 http 開啟時，
+      // 跳到同一個 https 頁面（保留路徑、參數與錨點）；https 或其他主機不動作，不會循環。
+      if (
+        window.location.protocol === "http:" &&
+        window.location.hostname === "yifachen.duckdns.org"
+      ) {
+        window.location.replace(
+          "https://" +
+            window.location.host +
+            window.location.pathname +
+            window.location.search +
+            window.location.hash
+        );
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
@@ -305,7 +321,7 @@
       <section class="info" aria-label="聯絡資訊">
         <div class="row">
           <span class="label">網址</span>
-          <span class="value mono"><a href="http://yifachen.duckdns.org">yifachen.duckdns.org</a></span>
+          <span class="value mono"><a href="https://yifachen.duckdns.org">yifachen.duckdns.org</a></span>
         </div>
         <div class="row">
           <span class="label">信箱</span>
