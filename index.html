@@ -41,6 +41,7 @@
         --plate-text: #f4f1e8;
         --seal: #b23a2e;
         --accent: #17456e;
+        --gold-ink: #8a6d2f;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -50,6 +51,7 @@
           --ink-soft: #a19d92;
           --rule: rgba(255, 255, 255, 0.14);
           --accent: #8fb8d8;
+          --gold-ink: #d3b26a;
         }
       }
       * { box-sizing: border-box; }
@@ -75,13 +77,16 @@
       }
 
       /* ── 新作品連結鈕（左上） ─────────────── */
-      .new-work {
+      .new-work-wrap {
         align-self: flex-start;
+        max-width: 100%;
+        margin-bottom: 20px;
+      }
+      .new-work {
         display: inline-flex;
         align-items: center;
-        min-height: 48px;
-        margin-bottom: 14px;
-        padding: 12px 18px;
+        min-height: 52px;
+        padding: 13px 22px;
         background: linear-gradient(160deg, #d24436 0%, #b53024 100%);
         border: 1.5px solid #c9a24b;
         border-radius: 999px;
@@ -102,6 +107,21 @@
       .new-work:focus-visible {
         outline: 3px solid #c9a24b;
         outline-offset: 3px;
+      }
+      .new-work-note {
+        margin: 12px 2px 0;
+        font-family: "Noto Serif TC", serif;
+        font-size: 15px;
+        line-height: 1.7;
+        letter-spacing: 0.04em;
+        color: var(--ink-soft);
+      }
+      .new-work-note strong {
+        display: block;
+        margin-top: 2px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        color: var(--gold-ink);
       }
       /* ── 門牌 ─────────────────────────────── */
       .plate {
@@ -356,7 +376,13 @@
   </head>
   <body>
     <main>
-      <a class="new-work" href="sanguo.html">新作品：AI三國群英會 →</a>
+      <div class="new-work-wrap">
+        <a class="new-work" href="sanguo.html">進入 AI 群英會・開始觀戰 →</a>
+        <p class="new-work-note">
+          五家 AI，九幅作品，一段從太平洋到三國的奇妙旅程。
+          <strong>未來不在，我們還在！</strong>
+        </p>
+      </div>
       <section class="plate" aria-label="門牌">
         <span class="screw tl"></span><span class="screw tr"></span>
         <span class="screw bl"></span><span class="screw br"></span>
