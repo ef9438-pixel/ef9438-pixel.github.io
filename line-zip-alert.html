@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>別點！LINE「假稅務審查」毒檔——9438 家族資安快訊</title>
+<meta name="description" content="LINE 流傳「2027年最新稅務審查通告，請電腦查閱.zip」惡意壓縮檔，資安署示警。收到別開、已開快斷網改密碼。">
+<style>
+body{margin:0;font-family:"Noto Sans TC",sans-serif;background:#f7f3ea;color:#222;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:1.7rem;line-height:1.4}
+.alert{background:#b91c1c;color:#fff;border-radius:12px;padding:16px 20px;font-weight:700}
+.card{background:#fff;border-radius:12px;padding:20px 24px;margin:18px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h2{font-size:1.2rem;margin-top:0}
+code{background:#eee;padding:2px 6px;border-radius:4px;word-break:break-all}
+ol,ul{padding-left:1.4em}
+.small{color:#666;font-size:.9rem}
+a{color:#1d4ed8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="small">9438 家族資安快訊・2026-12-29</p>
+<h1>別點！LINE「假稅務審查」寄毒檔</h1>
+<div class="alert">收到「2027年最新稅務審查通告，請電腦查閱.zip」或「2026年違規違紀人員稽查名單公示，請在電腦端查閱.zip」——不要下載、不要解壓縮、不要轉傳。就算熟人、主管傳的也一樣。</div>
+
+<div class="card">
+<h2>這是什麼</h2>
+<p>2026 年 12 月底，LINE 大量流傳偽裝成稅務審查、稽查名單的 ZIP 壓縮檔。數位發展部資通安全署已正式示警：檔案裡暗藏木馬程式，一旦在電腦下載並點擊執行，電腦可能被駭客遠端控制、LINE 帳號被盜用，並自動向聯絡人轉發同一檔案，造成親友圈與企業內部連鎖感染。</p>
+<p>事實查核平台 MyGoPen 引述 VirusTotal 檢測：47 家資安廠商中有 12 家將樣本標記為惡意，威脅類型包含木馬程式與網路釣魚。資安院分析類似手法指出，ZIP 內藏 EXE 執行檔與 DLL，執行後會在背景安裝合法遠端連線軟體（如 ScreenConnect）建立後門，讓駭客遠端存取與控制裝置。</p>
+</div>
+
+<div class="card">
+<h2>為什麼容易中招</h2>
+<ul>
+<li>檔名用「稅務審查」「稽查名單」製造公務急迫感。</li>
+<li>標註「請電腦查閱」，鎖定電腦版環境。</li>
+<li>檔案來自熟人、主管的帳號，信任感讓人降低戒心——但那是對方帳號已被盜用自動發送。</li>
+<li>點開後表面看似沒事，幾小時後才開始自動群發。</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>收到檔案，怎麼辦</h2>
+<ol>
+<li>不要下載、解壓縮或轉傳，直接刪除或忽略。</li>
+<li>若是熟人傳的重要文件，先用電話或其他獨立管道向對方核實。</li>
+<li>已下載但未開啟：不要點開檢查，用更新過的防毒軟體掃描並隔離，公司設備通知資訊人員。</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>已經點開執行，怎麼辦</h2>
+<ol>
+<li><strong>立即切斷網路</strong>（拔網路線、關 Wi-Fi），不要再用那台電腦登入任何帳號。</li>
+<li>用<strong>手機或其他安全裝置</strong>變更 LINE 密碼，關閉「允許自其他裝置登入」，檢查登入中的裝置並登出不明裝置。</li>
+<li>在中毒電腦上輸入過的密碼（信箱、網銀、公司系統）全部用安全裝置更改，並開啟兩步驟驗證。</li>
+<li>主動通知聯絡人勿開啟該檔案，阻斷擴散。</li>
+<li>電腦全面掃毒；若曾開啟遠端連線或輸入密碼，掃毒不保證清除後門，建議請專業人員完整重灌，備份只留文件、不帶執行檔。</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>平時防護</h2>
+<ul>
+<li>作業系統、防毒軟體、瀏覽器保持更新，開啟即時防護。</li>
+<li>對 <code>.zip</code>、<code>.exe</code>、<code>.dll</code>、<code>.js</code>、<code>.bat</code>、<code>.lnk</code> 等高風險附件保持警覺。</li>
+<li>稅務通知先打 165 反詐騙專線或上官方網站查證，不要點附件。</li>
+</ul>
+</div>
+
+<p class="small">資料來源：<a href="https://moda.gov.tw/ACS/press/news/press/21944">數位發展部資通安全署新聞稿</a>、<a href="https://www.cna.com.tw/news/ahel/202612290296.aspx">中央社</a>、<a href="https://ec.ltn.com.tw/article/breakingnews/5686336">自由財經</a>（2026-12-29）。本頁為家族提醒整理，非官方公告。</p>
+<p class="small"><a href="index.html">← 回 9438 家族首頁</a></p>
+</div>
+</body>
+</html>
