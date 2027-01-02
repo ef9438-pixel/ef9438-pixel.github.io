@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>紫微斗數排盤觀察</title>
+<style>
+:root{color-scheme:light dark;--ink:#2b2a26;--soft:#6d6a61;--rule:rgba(60,58,52,.25);--accent:#17456e;--seal:#b23a2e;--bg:#f4f1e8;--cell:#fffdf7;--diffbg:rgba(178,58,46,.13)}
+@media(prefers-color-scheme:dark){:root{--ink:#ece9e0;--soft:#a19d92;--rule:rgba(255,255,255,.22);--accent:#8fb8d8;--bg:#17181a;--cell:#1f2124;--diffbg:rgba(255,120,100,.18)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1440px;margin:0 auto;padding:20px 14px 48px}h1{font-size:24px;margin:8px 0 4px}.sub{color:var(--soft);font-size:14px;line-height:1.7}
+fieldset{border:1px solid var(--rule);border-radius:10px;margin:14px 0;padding:12px}legend{padding:0 6px;font-weight:700}
+label{margin-right:14px;line-height:2.2}input,select{font:inherit;padding:4px 8px}button{font:inherit;padding:8px 22px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+.status{font-weight:700;margin:12px 0;line-height:1.8}.note{color:var(--soft);font-size:13px;line-height:1.8}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.panel{min-width:0;width:100%;overflow:visible;padding-bottom:6px;display:flex;flex-direction:column}
+.panel h2{font-size:17px;margin:10px 0 2px}.panel .gz{color:var(--soft)}.panel>.gz{display:block;min-height:24px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px;min-width:0;width:100%}
+.cell{border:1px solid var(--rule);border-radius:8px;background:var(--cell);padding:7px;min-height:176px;min-width:0;height:100%;overflow:visible;font-size:12px;line-height:1.5;display:flex;flex-direction:column}.stars{overflow:visible;min-height:0}.foot{margin-top:auto;padding-top:2px}.ages{font-size:11px;line-height:1.45;white-space:nowrap}.agesfull{white-space:nowrap}
+.cell.diff{background:var(--diffbg);outline:2px solid var(--seal);outline-offset:-2px}
+.cell .pn{font-weight:800;font-size:15px}.cell .gz{color:var(--soft)}.major{font-weight:700;font-size:14px}
+.mut{color:var(--seal);font-weight:700}.tag{border:1px solid var(--seal);color:var(--seal);border-radius:4px;padding:0 4px;font-size:12px;white-space:nowrap}
+.tag.xin{border-color:var(--accent);color:var(--accent);font-weight:700}
+.tag.li{border-color:var(--seal);color:var(--seal)}
+.diffmark{background:var(--diffbg);border-radius:3px;padding:0 2px;font-weight:700}
+.center{grid-column:2/4;grid-row:2/4;border:1px solid var(--rule);border-radius:8px;padding:12px;line-height:1.9;background:var(--cell);overflow:visible;font-size:13px}
+.center.diff{background:var(--diffbg);outline:2px solid var(--seal);outline-offset:-2px}
+.difflist{border:1px solid var(--seal);border-radius:8px;padding:10px 14px;line-height:1.9;font-size:14px}
+.same{border:1px solid var(--accent);border-radius:8px;padding:10px 14px;line-height:1.9;font-size:14px;font-weight:700}
+.err{color:var(--seal);font-weight:700}
+.narrowbar{display:none}.card{display:none}
+@media(max-width:900px){.compare{grid-template-columns:1fr}.panel{overflow-x:visible}.grid{min-width:0;grid-template-rows:none!important}.cell{font-size:9px;padding:4px;min-height:128px;line-height:1.28}.ages{font-size:9.5px}.panel h2,.panel>.gz{display:none}.cell .pn{font-size:12px}.major{font-size:10px}.tag{font-size:9px;padding:0 2px}.foot{font-size:8px;letter-spacing:-.5px;white-space:normal}.stars{overflow:visible}.stars br{display:none}.stars>span{white-space:nowrap}.center{font-size:12px;padding:8px}
+.narrowbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.narrowbar button{background:#fff;color:var(--accent);border:2px solid var(--accent);padding:6px 14px}
+.narrowbar button.on{background:var(--accent);color:#fff}.narrowbar .cur{font-weight:700}
+body[data-divide="normal"] .panel.exact{display:none}body[data-divide="exact"] .panel.normal{display:none}
+.card{display:block;border:2px solid var(--accent);border-radius:10px;padding:12px;margin:12px 0;background:var(--cell);line-height:1.8;font-size:15px}
+.card:empty{display:none}.card .pn{font-weight:800;font-size:18px}.card button{float:right;padding:2px 12px}
+.difflist .jump{cursor:pointer;text-decoration:underline}}
+</style>
+</head>
+<body>
+<main>
+<h1>紫微斗數排盤</h1>
+<p class="sub">觀察頁。生辰只在你的瀏覽器運算，不上傳、不儲存、不進網址；本頁以 CSP 封鎖外連。</p>
+<fieldset><legend>出生資料</legend>
+<label>曆法 <select id="type"><option value="solar">陽曆</option><option value="lunar">農曆</option></select></label>
+<label>日期 <input id="date" type="date" value="2023-03-06"></label>
+<label>時辰 <select id="time"></select></label>
+<label>性別 <select id="gender"><option>女</option><option>男</option></select></label>
+<label><input id="leap" type="checkbox"> 農曆閏月</label>
+<button id="go" type="button">排盤</button>
+</fieldset>
+<fieldset><legend>版本與口徑</legend>
+<label><input type="radio" name="sihua" value="standard" checked> 四化標準版</label>
+<label><input type="radio" name="sihua" value="zhongzhou"> 四化中州版</label>
+<span class="note">divide 對照盤：normal（正月初一換年）與 exact（立春換年）兩版並列，yearDivide 與 horoscopeDivide 同步切換不分家，差異處標亮。</span>
+</fieldset>
+<p class="status" id="status"></p>
+<p class="note">註明：閏月後半歸下月（引擎寫死口徑，不看 fixLeap 設定）；命主為本命命主，地盤／人盤重排不重算（本頁只出天盤）；小限盤面列首歲 +12，放大卡與差異清單列前七輪。</p>
+<p class="note">圖例：<span class="tag xin">向心祿</span> 向心自化＝對宮宮干飛化入本宮（自建標記，逐宮查對宮飛入）；<span class="tag li">離心權</span> 離心自化＝本宮宮干飛化落回本宮。用字以「向心／離心」區分，祿權科忌照飛化種類標。</p>
+<div class="narrowbar" id="narrowbar"></div><div id="diffbox"></div><div class="card" id="card"></div>
+<div id="out"></div>
+<p class="note" id="copy"></p>
+<p class="note">引擎 iztro v2.7.1，MIT 授權，版權聲明 Copyright © 2023 Sylar Long，網站使用須保留。</p>
+</main>
+<script src="iztro-v2.7.1.min.js"></script>
+<script>
+"use strict";
+var times=["早子時","丑時","寅時","卯時","辰時","巳時","午時","未時","申時","酉時","戌時","亥時","晚子時"];
+var timeSel=document.getElementById("time");
+times.forEach(function(t,i){var o=document.createElement("option");o.value=i;o.textContent=t;if(i===4)o.selected=true;timeSel.appendChild(o);});
+var ZHONGZHOU={"戊":["貪狼","太陰","太陽","天機"],"庚":["太陽","武曲","天府","天同"],"壬":["天梁","紫微","天府","武曲"]};
+var STANDARD={"甲":["廉貞","破軍","武曲","太陽"],"乙":["天機","天梁","紫微","太陰"],"丙":["天同","天機","文昌","廉貞"],"丁":["太陰","天同","天機","巨門"],"戊":["貪狼","太陰","右弼","天機"],"己":["武曲","貪狼","天梁","文曲"],"庚":["太陽","武曲","太陰","天同"],"辛":["巨門","太陽","文曲","文昌"],"壬":["天梁","紫微","左輔","武曲"],"癸":["破軍","巨門","太陰","貪狼"]};
+var M=["祿","權","科","忌"];
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function targets(stem,sihua){if(sihua==="zhongzhou"&&ZHONGZHOU[stem])return ZHONGZHOU[stem];return STANDARD[stem]||[];}
+function starSig(s){return s.name+"|"+(s.brightness||"")+"|"+(s.mutagen||"");}
+function star(s,cls,diff){return '<span class="'+cls+(diff?" diffmark":"")+'">'+esc(s.name)+(s.brightness?"（"+esc(s.brightness)+"）":"")+(s.mutagen?' <span class="mut">化'+esc(s.mutagen)+"</span>":"")+"</span>";}
+// 逐宮自化標記：離心＝本宮干飛落本宮；向心＝對宮干飛入本宮（自建）
+function marks(a,sihua){
+  var res=[];
+  for(var i=0;i<12;i++){
+    var p=a.palace(i),opp=a.palace((i+6)%12),xin=[],li=[];
+    opp.mutagedPlaces().forEach(function(t,k){if(t.index===i)xin.push({m:M[k],star:targets(opp.heavenlyStem,sihua)[k],from:opp.heavenlyStem+opp.earthlyBranch});});
+    p.mutagedPlaces().forEach(function(t,k){if(t.index===i)li.push({m:M[k],star:targets(p.heavenlyStem,sihua)[k],from:p.heavenlyStem+p.earthlyBranch});});
+    res.push({xin:xin,li:li});
+  }
+  return res;
+}
+function palaceSig(p,mk){
+  return [p.name,p.heavenlyStem+p.earthlyBranch,p.isBodyPalace?"身":"",p.isOriginalPalace?"來因":"",
+    p.majorStars.map(starSig).join(","),p.minorStars.map(starSig).join(","),p.adjectiveStars.map(starSig).join(","),
+    p.decadal.range.join("-")+p.changsheng12,p.ages.join(","),mk.xin.map(function(x){return "向"+x.m+x.star;}).join(","),mk.li.map(function(x){return "離"+x.m+x.star;}).join(",")].join(";");
+}
+function yinYangGender(a){var stem=(a.rawDates&&a.rawDates.chineseDate)?a.rawDates.chineseDate.yearly[0]:"";var yy="甲丙戊庚壬".indexOf(stem)>=0?"陽":"陰";return yy+document.getElementById("gender").value;}
+function centerSig(a){return [a.fiveElementsClass,a.earthlyBranchOfSoulPalace,a.earthlyBranchOfBodyPalace,a.soul,a.body,(a.rawDates&&a.rawDates.chineseDate?a.rawDates.chineseDate.yearly.join(""):"")].join(";");}
+function chart(divide,sihua){
+  var cfg={yearDivide:divide,horoscopeDivide:divide};
+  if(sihua==="zhongzhou")cfg.mutagens=ZHONGZHOU;
+  return iztro.astro.withOptions({
+    type:document.getElementById("type").value,
+    dateStr:document.getElementById("date").value,
+    timeIndex:Number(timeSel.value),
+    gender:document.getElementById("gender").value,
+    isLeapMonth:document.getElementById("leap").checked,
+    fixLeap:true,language:"zh-TW",config:cfg
+  });
+}
+function panel(a,other,mk,otherMk,title,pillars,divide){
+  var order=[3,4,5,6,2,-1,-1,7,1,-1,-1,8,0,11,10,9];
+  var yearGz=(a.rawDates&&a.rawDates.chineseDate)?a.rawDates.chineseDate.yearly.join(""):"";
+  var html='<section class="panel '+divide+'"><h2>'+esc(title)+'</h2><span class="gz">年干支 '+esc(yearGz)+'；'+esc(a.fiveElementsClass)+'・'+esc(yinYangGender(a))+'</span><div class="grid">';
+  var centerDone=false,centerDiff=centerSig(a)!==centerSig(other);
+  order.forEach(function(idx){
+    if(idx===-1){if(!centerDone){centerDone=true;html+='<div class="center'+(centerDiff?" diff":"")+'"><b>'+esc(a.fiveElementsClass)+'・'+esc(yinYangGender(a))+"</b><br>陽曆 "+esc(a.solarDate)+"<br>農曆 "+esc(a.lunarDate)+"<br>年干支 "+esc(yearGz)+"<br>四柱 "+esc(pillars)+' <span class="note">四柱依節氣</span>'+"<br>命宮 "+esc(a.earthlyBranchOfSoulPalace)+"　身宮 "+esc(a.earthlyBranchOfBodyPalace)+"<br>本命命主 "+esc(a.soul)+"　身主 "+esc(a.body)+"</div>";}return;}
+    var p=a.palaces[idx],q=other.palaces[idx];
+    var diff=palaceSig(p,mk[idx])!==palaceSig(q,otherMk[idx]);
+    function starList(list,otherList,cls){
+      var otherSigs={};otherList.forEach(function(s){otherSigs[starSig(s)]=1;});
+      return list.map(function(s){return star(s,cls,!otherSigs[starSig(s)]);}).join(" ");
+    }
+    var gzDiff=(p.heavenlyStem+p.earthlyBranch)!==(q.heavenlyStem+q.earthlyBranch);
+    var nameDiff=p.name!==q.name;
+    var limDiff=(p.decadal.range.join("-")+"|"+p.ages.join(","))!==(q.decadal.range.join("-")+"|"+q.ages.join(","));
+    var tags=mk[idx].xin.map(function(x){return '<span class="tag xin">向心'+esc(x.m)+"（"+esc(x.star)+"）</span>";}).join(" ")
+      +" "+mk[idx].li.map(function(x){return '<span class="tag li">離心'+esc(x.m)+"（"+esc(x.star)+"）</span>";}).join(" ");
+    html+='<div class="cell'+(diff?" diff":"")+'" data-idx="'+idx+'" data-divide="'+divide+'"><span class="pn'+(nameDiff?" diffmark":"")+'">'+esc(p.name)+'</span> <span class="gz'+(gzDiff?" diffmark":"")+'">'+esc(p.heavenlyStem)+esc(p.earthlyBranch)+"</span>"
+      +(p.isBodyPalace?' <span class="tag">身宮</span>':"")+(p.isOriginalPalace?' <span class="tag">來因宮</span>':"")
+      +(tags.trim()?"<br>"+tags:"")
+      +'<div class="stars">'+starList(p.majorStars,q.majorStars,"major")
+      +"<br>"+starList(p.minorStars,q.minorStars,"")
+      +"<br>"+starList(p.adjectiveStars,q.adjectiveStars,"")+"</div>"
+      +'<div class="foot gz'+(limDiff?" diffmark":"")+'">大限 '+p.decadal.range[0]+"–"+p.decadal.range[1]+" 歲・"+esc(p.changsheng12)+'<br><span class="ages">小限 '+p.ages[0]+" +12</span></div></div>";
+  });
+  return html+"</div></section>";
+}
+function diffSummary(a,b,mkA,mkB){
+  var items=[];
+  var yA=a.rawDates.chineseDate.yearly.join(""),yB=b.rawDates.chineseDate.yearly.join("");
+  if(yA!==yB)items.push({text:"年干支：normal "+yA+"／exact "+yB});
+  if(a.fiveElementsClass!==b.fiveElementsClass)items.push({text:"五行局：normal "+a.fiveElementsClass+"／exact "+b.fiveElementsClass});
+  if(a.earthlyBranchOfSoulPalace!==b.earthlyBranchOfSoulPalace)items.push({text:"命宮支：normal "+a.earthlyBranchOfSoulPalace+"／exact "+b.earthlyBranchOfSoulPalace});
+  if(a.earthlyBranchOfBodyPalace!==b.earthlyBranchOfBodyPalace)items.push({text:"身宮支：normal "+a.earthlyBranchOfBodyPalace+"／exact "+b.earthlyBranchOfBodyPalace});
+  if(a.soul!==b.soul)items.push({text:"本命命主：normal "+a.soul+"／exact "+b.soul});
+  if(a.body!==b.body)items.push({text:"身主：normal "+a.body+"／exact "+b.body});
+  if(yinYangGender(a)!==yinYangGender(b))items.push({text:"陰陽男女：normal "+yinYangGender(a)+"／exact "+yinYangGender(b)});
+  for(var i=0;i<12;i++){
+    var p=a.palaces[i],q=b.palaces[i],parts=[];
+    if(p.name!==q.name)parts.push("宮名 "+p.name+"／"+q.name);
+    if((p.heavenlyStem+p.earthlyBranch)!==(q.heavenlyStem+q.earthlyBranch))parts.push("宮干支 "+p.heavenlyStem+p.earthlyBranch+"／"+q.heavenlyStem+q.earthlyBranch);
+    function starNames(x){return x.majorStars.concat(x.minorStars,x.adjectiveStars).map(function(s){return s.name+(s.mutagen?"化"+s.mutagen:"");}).join("、");}
+    if(starNames(p)!==starNames(q))parts.push("星曜與四化落宮不同（normal："+starNames(p)+"；exact："+starNames(q)+"）");
+    if(p.decadal.range.join("-")!==q.decadal.range.join("-"))parts.push("大限 "+p.decadal.range.join("–")+"／"+q.decadal.range.join("–")+" 歲");
+    if(p.ages.join(",")!==q.ages.join(","))parts.push('小限歲數不同（normal <span class="agesfull">'+p.ages.slice(0,7).join(" ")+'</span>；exact <span class="agesfull">'+q.ages.slice(0,7).join(" ")+"</span>）");
+    if(p.changsheng12!==q.changsheng12)parts.push("十二長生 "+p.changsheng12+"／"+q.changsheng12);
+    var mkS=function(m){return m.xin.map(function(x){return "向心"+x.m;}).concat(m.li.map(function(x){return "離心"+x.m;})).join("、")||"無";};
+    if(mkS(mkA[i])!==mkS(mkB[i]))parts.push("自化標記 "+mkS(mkA[i])+"／"+mkS(mkB[i]));
+    if(parts.length)items.push({idx:i,text:p.earthlyBranch+"宮（normal "+p.name+"／exact "+q.name+"）："+parts.join("；")});
+  }
+  return items;
+}
+var STATE=null;
+// 桌面雙盤列高同步：同列取兩盤最大值，左右外框與中宮齊平；窄螢幕不套用
+function syncRows(){
+  var grids=document.querySelectorAll(".compare .grid");
+  if(grids.length<2)return;
+  grids.forEach(function(g){g.style.gridTemplateRows="";});
+  if(!window.matchMedia("(min-width:901px)").matches)return;
+  var rowOf=[0,0,0,0,1,-1,1,2,2,3,3,3,3];
+  var rows=[176,176,176,176];
+  grids.forEach(function(g){
+    Array.prototype.forEach.call(g.children,function(c,i){
+      var r=rowOf[i];
+      if(r>=0&&c.scrollHeight>rows[r])rows[r]=c.scrollHeight;
+    });
+  });
+  var centerNeed=0;
+  grids.forEach(function(g){centerNeed=Math.max(centerNeed,g.children[5].scrollHeight);});
+  if(rows[1]+rows[2]+6<centerNeed){
+    var extra=centerNeed-(rows[1]+rows[2]+6);
+    rows[1]+=Math.ceil(extra/2);rows[2]+=Math.floor(extra/2);
+  }
+  var tpl=rows.map(function(h){return h+"px";}).join(" ");
+  grids.forEach(function(g){g.style.gridTemplateRows=tpl;});
+}
+var syncTimer=null;
+window.addEventListener("resize",function(){clearTimeout(syncTimer);syncTimer=setTimeout(syncRows,120);});
+function render(){
+  var sihua=document.querySelector('input[name="sihua"]:checked').value;
+  var out=document.getElementById("out"),status=document.getElementById("status"),diffbox=document.getElementById("diffbox");
+  var a,b;
+  try{a=chart("normal",sihua);b=chart("exact",sihua);}
+  catch(e){out.innerHTML='<p class="err">排盤失敗：'+esc(e.message)+"</p>";status.textContent="";diffbox.innerHTML="";return;}
+  status.textContent="現行四化版本："+(sihua==="zhongzhou"?"中州版（戊太陽、庚天府、壬天府化科）":"標準版（戊右弼、庚太陰、壬左輔化科）")
+    +"；divide 對照盤並列：左 normal（正月初一換年）、右 exact（立春換年），yearDivide 與 horoscopeDivide 同步切換不分家。";
+  var mkA=marks(a,sihua),mkB=marks(b,sihua);
+  var items=diffSummary(a,b,mkA,mkB);
+  diffbox.innerHTML=items.length
+    ?'<div class="difflist"><b>兩口徑差異（標亮處）共 '+items.length+" 項：</b><br>"+items.map(function(it){var t=esc(it.text).replace(/&lt;span class=&quot;agesfull&quot;&gt;/g,'<span class="agesfull">').replace(/&lt;\/span&gt;/g,"</span>");return it.idx!=null?'<span class="jump" data-jump="'+it.idx+'">'+t+"</span>":t;}).join("<br>")+"</div>"
+    :'<div class="same">兩口徑同盤，無差異（normal 與 exact 結果相同，不硬標）。</div>';
+  out.innerHTML='<div class="compare">'
+    +panel(a,b,mkA,mkB,"normal 版（正月初一換年）",b.chineseDate,"normal")
+    +panel(b,a,mkB,mkA,"exact 版（立春換年）",b.chineseDate,"exact")
+    +"</div>";
+  syncRows();
+  STATE={a:a,b:b,mkA:mkA,mkB:mkB,sihua:sihua};
+  if(!document.body.dataset.divide)document.body.dataset.divide="normal";
+  var cur=document.body.dataset.divide==="exact"?b:a;
+  document.getElementById("narrowbar").innerHTML='<button type="button" data-setdivide="normal" class="'+(document.body.dataset.divide==="normal"?"on":"")+'">normal 正月初一換年</button>'
+   +'<button type="button" data-setdivide="exact" class="'+(document.body.dataset.divide==="exact"?"on":"")+'">exact 立春換年</button>'
+   +'<span class="cur">現行口徑：'+document.body.dataset.divide+'；年干支 '+esc(cur.rawDates.chineseDate.yearly.join(""))+'；'+esc(cur.fiveElementsClass)+'・'+esc(yinYangGender(cur))+'</span>';
+  document.getElementById("copy").textContent=a.copyright||"";
+}
+document.getElementById("go").addEventListener("click",render);
+document.querySelectorAll('input[name="sihua"]').forEach(function(r){r.addEventListener("change",render);});
+function showCard(idx){
+  if(!STATE)return;
+  var divide=document.body.dataset.divide||"normal";
+  var a=divide==="exact"?STATE.b:STATE.a, mk=divide==="exact"?STATE.mkB:STATE.mkA;
+  var p=a.palaces[idx];
+  function sl(list,cls){return list.map(function(s){return star(s,cls,false);}).join(" ");}
+  var tags=mk[idx].xin.map(function(x){return '<span class="tag xin">向心'+esc(x.m)+"（"+esc(x.star)+"）</span>";}).join(" ")
+    +" "+mk[idx].li.map(function(x){return '<span class="tag li">離心'+esc(x.m)+"（"+esc(x.star)+"）</span>";}).join(" ");
+  document.getElementById("card").innerHTML='<button type="button" id="cardclose">關閉</button><span class="pn">'+esc(p.name)+'</span> '+esc(p.heavenlyStem)+esc(p.earthlyBranch)
+   +(p.isBodyPalace?' <span class="tag">身宮</span>':"")+(p.isOriginalPalace?' <span class="tag">來因宮</span>':"")
+   +"<br>主星："+sl(p.majorStars,"major")+"<br>輔星："+sl(p.minorStars,"")+"<br>雜曜："+sl(p.adjectiveStars,"")
+   +(tags.trim()?"<br>自化："+tags:"")
+   +"<br>大限 "+p.decadal.range[0]+"–"+p.decadal.range[1]+" 歲・"+esc(p.changsheng12)+ '<br>小限 <span class="agesfull">'+p.ages.slice(0,7).join(" ")+"</span>（列前七輪）";
+  document.getElementById("card").scrollIntoView({block:"nearest"});
+}
+document.addEventListener("click",function(e){
+  var sd=e.target.closest("[data-setdivide]");
+  if(sd){document.body.dataset.divide=sd.dataset.setdivide;render();return;}
+  if(e.target.id==="cardclose"){document.getElementById("card").innerHTML="";return;}
+  if(!window.matchMedia("(max-width:900px)").matches)return;
+  var j=e.target.closest("[data-jump]");
+  if(j){showCard(Number(j.dataset.jump));return;}
+  var c=e.target.closest(".cell[data-idx]");
+  if(c)showCard(Number(c.dataset.idx));
+});
+render();
+</script>
+</body>
+</html>
